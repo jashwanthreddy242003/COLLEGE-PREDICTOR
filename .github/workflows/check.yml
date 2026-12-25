@@ -1,0 +1,25 @@
+name: RankPath checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix frontend && npm run build --prefix frontend
+      - name: Generate ephemeral CI configuration
+        run: |
+          cp .env.example .env
+          for key in MYSQL_PASSWORD MYSQL_ROOT_PASSWORD DJANGO_SECRET_KEY; do
+            sed -i "s/^$key=.*/$key=$(openssl rand -hex 32)/" .env
+          done
+      - run: docker compose up -d --build --wait db
+      - run: docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "GRANT ALL ON test_rankpath.* TO \`rankpath\`@\`%\`"'
+      - run: docker compose run --build --rm api python manage.py makemigrations --check --dry-run
+      - run: docker compose run --rm api python manage.py test core --noinput
+      - if: always()
+        run: docker compose down

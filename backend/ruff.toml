@@ -1,0 +1,3 @@
+[lint]
+# Django and DRF use declarative class attributes for model and serializer metadata.
+ignore = ["RUF012"]

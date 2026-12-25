@@ -1,0 +1,2 @@
+{% extends "admin/base_site.html" %}
+{% block content %}<p>Use database/cutoffs.csv headers. Existing matching records and supplied fees will be updated atomically.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}<input required type="file" name="file" accept=".csv,.xlsx"><button>Validate and import</button></form>{% endblock %}

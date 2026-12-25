@@ -1,0 +1,12 @@
+.env
+.venv/
+.mysql*/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+staticfiles/
+*.log
+*.pid
+.ruff_cache/
+local-dev.ps1
