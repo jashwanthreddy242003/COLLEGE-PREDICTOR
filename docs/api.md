@@ -12,8 +12,8 @@ All endpoints use JSON under /api/ with trailing slashes. For private calls send
 | GET options/ | Exam, category, round, branch, district, gender, locality, years and demo flag. |
 | GET colleges/ | Optional search by name, code or city. Exact district, branch and exam filters. |
 | GET colleges/{id}/ | College, affiliation, offerings, branches and sourced annual fees. |
-| GET cutoffs/ | Optional college ID as college query parameter. |
-| GET compare/?id=1&id=2 | Two or three distinct college IDs. |
+| GET cutoffs/ | Filter by college ID with college, exact branch name with branch and Male or Female with gender. Omit filters to show all. |
+| GET compare/?id=1&id=2 | Two to four distinct college IDs. |
 | POST predict/?page=1 | See example below. |
 | GET history/ | Private criteria, match counts and timestamps. |
 | GET saved/ | Private shortlist. |
@@ -34,3 +34,13 @@ All endpoints use JSON under /api/ with trailing slashes. For private calls send
 Omit optional district, branch and max_fee to remove those filters. The service matches the previous year exactly. A budget excludes missing fees. The response includes year, count, missing (blank closing ranks before fee filtering) and results with college metadata, branch, closing_rank, fee, sources and chance. A missing group yields no rows. The service never substitutes another group or year.
 
 Safe means rank × 10 ≤ closing rank × 8. Moderate covers remaining ranks through the closing rank. Ambitious covers every rank above the closing rank, including large gaps. These are uncalibrated historical comparisons. No allotment or eligibility is promised. The first page records a history event. Anonymous events retain only exam and year alongside timestamp and count. Reopening page one counts as another submission.
+
+## Combined SC display
+
+Student options expose one SC selection. SC and the three SC subgroup rows are grouped before pagination for each exam, year, round, offering, locality and gender. For SC, closing_rank and closing_rank_max are the lowest and highest available closing ranks. Blank ranks do not contribute to the range. If all are blank the table displays N/A and the predictor excludes that programme. The label uses the lower endpoint as a conservative comparison. Individual subgroup cutoffs can differ. Source records stay distinct in admin and imports. Historical criteria are displayed under SC, with their original recorded counts.
+
+## Closing rank sorting
+
+Predictions default to closing ranks greater than or equal to the submitted rank, lowest first. For combined SC the lower endpoint must meet the threshold. Add `"include_ambitious": true` to the prediction body to include lower closing ranks too.
+
+GET cutoffs/ and POST predict/ accept the query parameter rank_order=asc or rank_order=desc. Sorting precedes pagination, uses the lower endpoint for combined SC ranks, and keeps absent ranks last in the historical table. Explicit sort requests reorder results without adding history events.

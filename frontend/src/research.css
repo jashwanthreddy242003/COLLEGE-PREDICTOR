@@ -1,0 +1,171 @@
+.rpResearch,
+.rpPanel {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rpPanel {
+  background: white;
+  border: 1px solid #dce4ef;
+  border-radius: 22px;
+  padding: clamp(14px, 3vw, 30px);
+  overflow-wrap: anywhere;
+}
+.rpActions,
+.rpNav,
+.rpControls {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.rpActions a,
+.rpNav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  background: #e7eefa;
+  color: #244279;
+  border: none;
+}
+.rpNav button[aria-pressed="true"],
+.rpActions a:hover {
+  background: #1745bb;
+  color: white;
+}
+.rpControls label {
+  flex: 1 1 190px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.rpControls select,
+.rpControls input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid #cad6e6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: white;
+  font-size: 14px;
+}
+.rpGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+}
+.rpGrid > div {
+  padding: 17px;
+  background: #f5f8fd;
+  border-radius: 14px;
+  min-width: 0;
+}
+.rpGrid dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #425779;
+  font-weight: 700;
+  font-size: 14px;
+}
+.rpGrid dd {
+  margin-top: 9px;
+  color: #566781;
+  font-size: 14px;
+}
+.rpGrid dd b {
+  display: block;
+  color: #14254a;
+}
+.rpGrid small,
+.rpPanel small {
+  display: block;
+  color: #52647f;
+}
+.rpPanel .rpTotal {
+  background: #172f62;
+  color: white;
+}
+.rpTotal h2,
+.rpTotal small,
+.rpTotal .refLink {
+  color: white;
+}
+.rpScroll {
+  overflow: auto;
+  max-height: 530px;
+}
+.rpScroll table {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.rpScroll th,
+.rpScroll td {
+  min-width: 135px;
+  padding: 13px;
+  border-bottom: 1px solid #e0e9f6;
+}
+.rpScroll th {
+  background: #edf3ff;
+  position: sticky;
+  top: 0;
+}
+.rpGrid a,
+.rpPanel a,
+.refLink {
+  color: #1855bb;
+  font-weight: 700;
+}
+a.refLink {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.rpBars summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(90px, 1fr) 3fr minmax(76px, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+.rpRail {
+  background: #e5edfa;
+  border-radius: 8px;
+}
+.rpRail i {
+  display: block;
+  height: 19px;
+  background: linear-gradient(90deg, #224ac4, #088888);
+  border-radius: 8px;
+}
+.rpBars details:hover i,
+.rpBars details[open] i {
+  background: #2054e6;
+}
+@media (max-width: 600px) {
+  .rpNav button {
+    flex: 1 0 43%;
+    justify-content: center;
+    padding: 9px 4px;
+  }
+  .rpBars summary {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .rpPanel .cutoffSection {
+    min-width: 0;
+  }
+}

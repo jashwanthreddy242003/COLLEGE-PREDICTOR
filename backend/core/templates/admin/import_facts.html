@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Use one row per source and field. <a href="?template=1">Download template</a></p>
+<p>Use verified, absent or review. Enter a year as YYYY, a verification date as YYYY-MM-DD and a public source URL. Use numeric rupees for salaries and tuition. Branch is optional. Existing evidence is preserved. Check conflicting imports in the review queue.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<input required type="file" name="file" accept=".csv,.xlsx"><input type="submit" value="Import"></form>
+{% for label,fields in sections.items %}<h3>{{label}}</h3>{{fields|join:", "}}{% endfor %}
+{% endblock %}

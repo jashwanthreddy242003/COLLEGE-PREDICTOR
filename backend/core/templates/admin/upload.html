@@ -1,2 +1,6 @@
 {% extends "admin/base_site.html" %}
-{% block content %}<p>Use database/cutoffs.csv headers. Existing matching records and supplied fees will be updated atomically.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}<input required type="file" name="file" accept=".csv,.xlsx"><button>Validate and import</button></form>{% endblock %}
+{% block content %}
+<p>Upload the TG EAPCET 2025 Final Phase CSV (951 rows) or the standard database/cutoffs.csv format.</p>
+<p>The TG matrix adds missing branches, offerings and category groups. It has no fee or local-status breakdown. NA is stored as a blank rank.</p>
+<p>Matching cutoffs will be updated. If validation fails, no changes will be saved.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input required type="file" name="file" accept=".csv,.xlsx"><button>Validate and import</button></form>{% endblock %}

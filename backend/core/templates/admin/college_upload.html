@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><a href="{% url 'admin:core_college_changelist' %}">← Colleges</a></p>
+{% if rows %}
+<h2>{{ count }} new college{{ count|pluralize }} ready to import</h2>
+<p>Showing the first {{ rows|length }} rows. Confirm within 15 minutes. Existing colleges will stay unchanged.</p>
+<div style="overflow:auto"><table>
+<thead><tr>{% for field in fields %}<th>{{ field }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr><td>{{ row.code }}</td><td>{{ row.name }}</td><td>{{ row.city }}</td><td>{{ row.district }}</td><td>{{ row.affiliation }}</td><td>{{ row.demo|yesno:"Yes,No" }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<form method="post">{% csrf_token %}<div class="submit-row">
+<button class="button default" name="confirm" value="{{ token }}">Confirm import ({{ count }})</button>
+<a href="{% url 'admin:college_upload' %}">Choose another file</a></div></form>
+{% else %}
+<p><a href="?template=xlsx" class="button">Download Excel template</a></p>
+<p>Use one college per row. Keep the six headers in this order.</p>
+<p><code>{{ fields|join:"," }}</code></p>
+<p>Use unique college codes. Set <strong>demo</strong> to <strong>0</strong> for real colleges or <strong>1</strong> for examples.</p>
+<p>Upload up to 2,000 rows and 5 MB. Use UTF-8 CSV or the active sheet of an XLSX workbook. Branches and cutoffs are managed separately.</p>
+{% if errors %}<p class="errornote">No colleges imported. Fix these rows and upload again. Up to 20 errors shown.</p>
+<ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<input type="file" name="file" required accept=".csv,.xlsx">
+<input type="submit" value="Preview import" class="default"></form>
+{% endif %}
+{% endblock %}

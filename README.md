@@ -2,7 +2,15 @@
 
 Rank-based TG EAPCET and AP EAPCET college exploration. React, Vite and Tailwind serve the student UI. Django REST Framework performs matching against MySQL. Django admin maintains catalogues, imports, student accounts, enquiries and prediction statistics.
 
-**The included data is fictional.** For a walkthrough use TG EAPCET, 2026, rank 12000, OC, Female, Local, Round 1. Expect six illustrative programme matches from 2025. Always verify eligibility with the relevant counselling authority.
+**The seeded demo data is fictional.** For a walkthrough use TG EAPCET, 2026, rank 12000, OC, Female, Local, Round 1. Expect five illustrative programme matches from 2025, or six with ambitious options enabled. Always verify eligibility with the relevant counselling authority.
+
+## Load the researched Telangana catalogue
+
+After migrations on an empty database, run `python backend/manage.py load_research --report database/research-progress.csv` from the repository root or `docker compose exec api python manage.py load_research` in Compose. Use a separate schema for the optional demo. The loader also supports an existing matching catalogue. It commits 15 colleges at a time and preserves existing records. Resolve conflicting values in admin before rerunning.
+
+Open **Explore Colleges** to browse ten sections, filter closing ranks, estimate tuition and compare up to four campuses. Staff can edit **College facts** in Django admin and download an Excel template from **Import CSV / Excel**. Each row records a source and a UTC verification date. Use **absent** only for confirmed absence and **review** for unresolved evidence. Edit the Fee and Cutoff tables for changes to prediction inputs.
+
+[Coverage and gaps](database/research-progress.csv) · [Field evidence](database/college-facts.csv) · [Research notes](docs/research.md)
 
 ## Project map
 
