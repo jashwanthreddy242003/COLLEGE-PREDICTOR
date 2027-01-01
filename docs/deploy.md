@@ -7,6 +7,7 @@ Use a Linux workspace with Python 3.12 and Node 24. Run the native install comma
 Run migrations, the test suite and frontend build from README. For an authenticated development preview, forward Vite on port 5173 to the preview host. Set ALLOWED_HOSTS to its exact host and localhost. Configure Vite's __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS for that hostname. Use a private tunnel. Do not expose Django debug pages publicly. If no MySQL service is available, run frontend checks and use the GitHub workflow for database tests. The app has no SQLite fallback.
 
 ## Deployment checklist
+DEBUG defaults to off. Set `DEBUG=1` only for local development; `docker-compose.yml` is a development stack, not a production configuration.
 
 1. Use a private managed MySQL service with encrypted connections, backups and restore testing. Apply migrations with a release account and use a restricted runtime account. Configure database TLS at the service or via a private authenticated database proxy.
 2. Build the backend from the repo root with `docker build -f backend/Dockerfile -t rankpath-api .`. Provide secrets at runtime. Run `python manage.py migrate --noinput` once in a release job. The image starts Waitress on port 8000 and collects static assets for WhiteNoise.

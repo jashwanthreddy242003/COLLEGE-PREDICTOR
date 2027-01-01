@@ -10,7 +10,7 @@ env = os.environ
 SECRET_KEY = env["DJANGO_SECRET_KEY"]
 if len(SECRET_KEY) < 50:
     raise ValueError("Generate a unique DJANGO_SECRET_KEY of at least 50 characters")
-DEBUG = env.get("DEBUG") == "1"
+DEBUG = env.get("DEBUG", "0") == "1"
 ALLOWED_HOSTS = env.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 CORS_ALLOWED_ORIGINS = list(filter(None, env.get("CORS_ORIGINS", "").split(",")))
 

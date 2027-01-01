@@ -22,6 +22,7 @@ Open **Explore Colleges** to browse ten sections, filter closing ranks, estimate
 ## Run with Docker Compose
 
 Start from the repository root. Copy .env.example to .env on a fresh checkout. Generate three different random values with `python -c "import secrets; print(secrets.token_hex(32))"` and set DJANGO_SECRET_KEY, MYSQL_PASSWORD and MYSQL_ROOT_PASSWORD. Keep .env private. Compose uses its own MySQL volume and ignores host DB port settings. Free ports 5173 and 8000 first.
+For direct local HTTP development, set `DEBUG=1` in `.env`. Compose sets it for its development stack; never use that stack for production.
 
 ```sh
 docker compose up --build -d
